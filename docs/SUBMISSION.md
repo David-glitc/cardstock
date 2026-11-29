@@ -23,7 +23,7 @@ Attach the demo video. Keep the post public.
 | Project name | Cardstock |
 | Full name | David Opueene |
 | Email address | davidopuene8@gmail.com |
-| X Handle | @DavidGlitc |
+| X Handle | @davidpereishim |
 | Describe your project in 1-2 sentences | Cardstock turns Coinbase tokenized stocks on Base into giftable, fully backed ERC-721 cards: mint with USDC or the stock, gift with a claim link, redeem 1:1. A 1% fee buys more of the same stock for cardholders. |
 | Current stage | Live product |
 | Does your project have a token? | No |
