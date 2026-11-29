@@ -13,6 +13,7 @@ Dated progress for the Stocks Maxxing Season. All times UTC.
 - `npm run typecheck` and `npm run build` pass.
 - Deployed the web app to Vercel: https://cardstock-theta.vercel.app (demo: `/demo.mp4`).
 - Pushed the public repo: https://github.com/David-glitc/cardstock.
+- Produced a 58 s launch film (1920×1080, 30 fps) with local Kokoro voiceover, an original score and SFX, real UI captures and onchain card art: `/demo.mp4`.
 
 ## Nov 30, 2026 (planned)
 
