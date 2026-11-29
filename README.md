@@ -6,9 +6,10 @@ Cardstock turns Coinbase-issued tokenized stocks on Base into giftable, fully ba
 
 Built for the [Base Stocks Maxxing Season](https://base.org/stocksmaxxing) — **Meme and Community Economies** track.
 
-- **App (Base Sepolia):** https://cardstock.vercel.app
+- **App (Base Sepolia):** https://cardstock-theta.vercel.app
 - **Contract:** [`0x2641CB431D04A2Da62C9674D930d04b0580b0723`](https://sepolia.basescan.org/address/0x2641CB431D04A2Da62C9674D930d04b0580b0723)
-- **Demo video:** https://cardstock.vercel.app/demo.mp4 (35s)
+- **Demo video:** https://cardstock-theta.vercel.app/demo.mp4 (35s)
+- **Source:** https://github.com/David-glitc/cardstock
 - **Track:** Meme and Community Economies
 - **Launchpad:** Stonks Exchange
 
