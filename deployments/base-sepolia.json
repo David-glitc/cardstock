@@ -1,0 +1,11 @@
+{
+  "chainId": 84532,
+  "deployer": "0x770eE2a51B0CEB55Bf283F2051766d6d2fF976eE",
+  "usdc": "0x63Dd0eC3Ee96fE2d7CBc0D36F06953e5514a0cb2",
+  "cardstock": "0x2641CB431D04A2Da62C9674D930d04b0580b0723",
+  "stocks": [
+    {"symbol": "TSLAc", "address": "0xa4A74309C8f4c86bdb4e1752F91e31A92a4122aC", "price": "25000000000"},
+    {"symbol": "NVDAc", "address": "0xc99533d1F51aFb0007AeDC3959dCf86D69C0B80b", "price": "18000000000"},
+    {"symbol": "AMZNc", "address": "0xbeEaF6D3F67B9C2d88E1134195863a99390f973D", "price": "23000000000"}
+  ]
+}

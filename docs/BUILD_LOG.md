@@ -1,0 +1,34 @@
+# Build log
+
+Dated progress for the Stocks Maxxing Season. All times UTC.
+
+## Nov 29, 2026
+
+- Locked the product: giftable, fully backed tokenized-stock cards on Base; Meme and Community Economies track; Stonks Exchange as launchpad.
+- Wrote `Cardstock.sol`: ERC-721 + B20 vault + USDC fee treasury + onchain SVG `tokenURI`.
+- Wrote 13 Foundry tests: mint with stock/USDC, gift/claim/expiry/reclaim, redeem, dividends, solvency, stale NAV, fee bounds, rescue excess. All pass.
+- Deployed to Base Sepolia: Cardstock `0x2641CB431D04A2Da62C9674D930d04b0580b0723`, mock B20 inventory for TSLAc/NVDAc/AMZNc, 10,000 USDC fees.
+- Minted Genesis cards #1–#3.
+- Built the Next.js app: home, create, card, gift claim, treasury, build log, metrics API, OG image.
+- `npm run typecheck` and `npm run build` pass.
+
+## Nov 30, 2026 (planned)
+
+- Record the 75-second demo.
+- Open the testnet to the first cohort via gift links.
+- Publish the first daily metrics post.
+
+## Dec 1–4, 2026 (planned)
+
+- Seed 50+ cards through gift links; publish onchain counts daily.
+- Tune the treasury cadence; add referral attribution.
+- Submit the form by Dec 5, 11:59pm EST.
+
+## Verify
+
+```bash
+forge test
+cast call 0x2641CB431D04A2Da62C9674D930d04b0580b0723 "totalMinted()(uint256)" --rpc-url https://sepolia.base.org
+cast call 0x2641CB431D04A2Da62C9674D930d04b0580b0723 "tokenURI(uint256)(string)" 1 --rpc-url https://sepolia.base.org
+curl https://cardstock.vercel.app/api/metrics
+```
