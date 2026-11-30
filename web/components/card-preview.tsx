@@ -27,7 +27,7 @@ export function CardPreview({
       <div className="absolute inset-3 rounded-[18px] border" style={{ borderColor: `${stock.color}66` }} />
       <div className="relative flex h-full flex-col justify-between p-6">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold tracking-[0.28em] text-white/90">CARDSTOCK</span>
+          <span className="text-[11px] font-bold tracking-[0.28em] text-white/90">STOCKDROP</span>
           <span className="text-[10px] font-semibold tracking-[0.18em]" style={{ color: stock.color }}>{series} #{serial}</span>
         </div>
         <div>

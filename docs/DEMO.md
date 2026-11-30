@@ -20,7 +20,7 @@ Goal: show the full loop in one take, with real transactions.
 
 ## Narration
 
-> "Sending stock is a pain. Cardstock turns Coinbase tokenized stocks on Base into cards. Pick a stock, pay at NAV plus one percent, and the card is minted one-to-one backed. Gift it with a link — the recipient enters the secret and owns it. Redeem anytime for the token, or just collect the stock dividend. The one percent fee buys more of the same stock and pays every cardholder. Live on Base, non-US, built for Stocks Maxxing."
+> "Sending stock is a pain. StockDrop turns Coinbase tokenized stocks on Base into cards. Pick a stock, pay at NAV plus one percent, and the card is minted one-to-one backed. Gift it with a link — the recipient enters the secret and owns it. Redeem anytime for the token, or just collect the stock dividend. The one percent fee buys more of the same stock and pays every cardholder. Live on Base, non-US, built for Stocks Maxxing."
 
 ## Recording
 

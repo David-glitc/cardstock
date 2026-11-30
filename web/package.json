@@ -1,5 +1,5 @@
 {
-  "name": "cardstock-web",
+  "name": "stockdrop-web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,9 +10,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@types/three": "^0.187.0",
+    "motion": "^14.14.0",
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "three": "^0.187.0",
     "viem": "^2.21.0"
   },
   "devDependencies": {

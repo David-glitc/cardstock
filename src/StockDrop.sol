@@ -37,7 +37,7 @@ interface IExactInputSingleRouter {
 }
 
 /**
- * @title Cardstock
+ * @title StockDrop
  * @notice Giftable, fully backed tokenized-stock cards on Base.
  *
  * A card is an ERC-721 claim on `shares` of a B20 tokenized stock held by this
@@ -47,9 +47,9 @@ interface IExactInputSingleRouter {
  * stock it belongs to.
  *
  * The card art is generated onchain: `tokenURI` returns a base64 data URI, so a
- * card renders without any Cardstock server.
+ * card renders without any StockDrop server.
  */
-contract Cardstock is ERC721, Ownable, ReentrancyGuard {
+contract StockDrop is ERC721, Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
     using Strings for uint256;
 
@@ -130,7 +130,7 @@ contract Cardstock is ERC721, Ownable, ReentrancyGuard {
     error ZeroAddress();
     error BadFee();
 
-    constructor(IERC20 usdc_, address owner_) ERC721("Cardstock Card", "CARD") Ownable(owner_) {
+    constructor(IERC20 usdc_, address owner_) ERC721("StockDrop Card", "CARD") Ownable(owner_) {
         if (address(usdc_) == address(0) || owner_ == address(0)) revert ZeroAddress();
         usdc = usdc_;
         operator = owner_;
@@ -406,7 +406,7 @@ contract Cardstock is ERC721, Ownable, ReentrancyGuard {
         string memory json = string.concat(
             "{",
             '"name":',
-            _jsonString(string.concat("Cardstock ", seriesOf(id) == 0 ? string("Genesis") : string("Series 1"), " #", id.toString())),
+            _jsonString(string.concat("StockDrop ", seriesOf(id) == 0 ? string("Genesis") : string("Series 1"), " #", id.toString())),
             ',"description":',
             _jsonString("A fully backed, giftable tokenized-stock card on Base. Redeem for the underlying tokenized stock at any time."),
             ',"image":',

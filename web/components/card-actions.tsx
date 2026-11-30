@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { keccak256, toHex } from "viem";
+import { STOCKDROP } from "@/lib/config";
+import { STOCKDROP_ABI } from "@/lib/abi";
 import { publicClient } from "@/lib/client";
-import { CARDSTOCK } from "@/lib/config";
-import { CARDSTOCK_ABI } from "@/lib/abi";
 import { fmtShares } from "@/lib/format";
 import { useWallet } from "./wallet-provider";
+import { Arrow, Button, Spinner } from "./ui";
 
 type Props = {
   id: number;
@@ -44,68 +45,71 @@ export function CardActions({ id, owner, escrowed, shares, symbol, pending, star
 
   if (escrowed) {
     return (
-      <div className="panel p-5">
-        <div className="label">Gifted</div>
-        <p className="mt-2 text-sm text-[#a3a9b8]">This card is in escrow. The recipient needs the secret to claim it.</p>
-        <a className="btn btn-primary mt-4 w-full" href={`/gift/${id}`}>Open claim page →</a>
+      <div className="card p-5">
+        <h2 className="label">Gifted</h2>
+        <p className="mt-2 text-sm text-[var(--muted)]">This card is in escrow. The recipient needs the secret to claim it.</p>
+        <a className="btn btn-primary mt-4 w-full" href={`/gift/${id}`}>Open claim page <Arrow /></a>
       </div>
     );
   }
 
   return (
-    <div className="panel p-5">
+    <div className="card p-5">
       <div className="flex items-center justify-between">
-        <div className="label mb-0">Card actions</div>
-        {isOwner && <span className="pill">you own this</span>}
+        <h2 className="label">Card actions</h2>
+        {isOwner ? <span className="badge">you own this</span> : null}
       </div>
 
       {isOwner ? (
         <div className="mt-4 space-y-3">
-          <button className="btn btn-primary w-full" onClick={() => setOpen((v) => !v)}>Gift this card</button>
-          {open && (
-            <div className="rounded-xl border border-[#1d2230] bg-[#080a0f] p-3">
-              <label className="label">Secret (share it separately)</label>
-              <input className="input" placeholder="pick a secret phrase" value={secret} onChange={(e) => { setSecret(e.target.value); setLink(""); }} />
-              <button
-                className="btn btn-lime btn-sm mt-2 w-full"
+          <Button className="w-full" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="gift-panel">Gift this card</Button>
+          {open ? (
+            <div id="gift-panel" className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-3">
+              <label className="label" htmlFor="gift-secret">Secret (share it separately)</label>
+              <input id="gift-secret" className="input mt-2" placeholder="pick a secret phrase" value={secret} onChange={(e) => { setSecret(e.target.value); setLink(""); }} autoComplete="off" />
+              <Button
+                className="mt-2 w-full"
+                size="sm"
                 disabled={busy || secret.length < 4}
                 onClick={() => run(async () => {
-                  const hash = await write({ address: CARDSTOCK, abi: CARDSTOCK_ABI, functionName: "gift", args: [BigInt(id), keccak256(toHex(secret))] });
+                  const hash = await write({ address: STOCKDROP, abi: STOCKDROP_ABI, functionName: "gift", args: [BigInt(id), keccak256(toHex(secret))] });
                   const receipt = await publicClient.waitForTransactionReceipt({ hash });
                   if (receipt.status !== "success") throw new Error("Gift transaction reverted");
                   setLink(`${window.location.origin}/gift/${id}`);
                 })}
-              >{busy ? "Moving to escrow…" : "Put card in escrow"}</button>
-              {link && (
-                <div className="mt-3 rounded-lg border border-[#c8ff4d]/30 bg-[#c8ff4d]/5 p-3 text-xs">
-                  <div className="font-semibold text-[#c8ff4d]">Claim link</div>
-                  <div className="mono mt-1 break-all text-[#a3a9b8]">{link}</div>
-                  <div className="mt-2 text-[#5e6579]">Send the secret separately. It expires in 30 days.</div>
+              >
+                {busy ? <Spinner label="Moving to escrow" /> : "Put card in escrow"}
+              </Button>
+              {link ? (
+                <div className="mt-3 rounded-lg border border-[var(--blue)]/30 bg-[var(--blue-soft)] p-3 text-xs" role="status">
+                  <div className="font-semibold text-[var(--blue-dark)]">Claim link</div>
+                  <div className="mono mt-1 break-all text-[var(--ink)]">{link}</div>
+                  <div className="mt-2 text-[var(--muted)]">Send the secret separately. It expires in 30 days.</div>
                 </div>
-              )}
+              ) : null}
             </div>
-          )}
+          ) : null}
 
-          {pending !== "0" && (
-            <button className="btn btn-ghost w-full" disabled={busy} onClick={() => run(async () => {
-              await write({ address: CARDSTOCK, abi: CARDSTOCK_ABI, functionName: "claimDividend", args: [BigInt(id)] });
+          {pending !== "0" ? (
+            <Button variant="secondary" className="w-full" disabled={busy} onClick={() => run(async () => {
+              await write({ address: STOCKDROP, abi: STOCKDROP_ABI, functionName: "claimDividend", args: [BigInt(id)] });
             })}>
               Claim {fmtShares(BigInt(pending))} {symbol} dividend
-            </button>
-          )}
+            </Button>
+          ) : null}
 
-          <button className="btn btn-ghost w-full" disabled={busy} onClick={() => {
+          <Button variant="secondary" className="w-full" disabled={busy} onClick={() => {
             if (!window.confirm(`Redeem card #${id} for ${fmtShares(BigInt(shares))} ${symbol}? The card is burned.`)) return;
             void run(async () => {
-              await write({ address: CARDSTOCK, abi: CARDSTOCK_ABI, functionName: "redeem", args: [BigInt(id)] });
+              await write({ address: STOCKDROP, abi: STOCKDROP_ABI, functionName: "redeem", args: [BigInt(id)] });
             });
-          }}>Redeem for {symbol}</button>
+          }}>Redeem for {symbol}</Button>
         </div>
       ) : (
-        <p className="mt-3 text-sm text-[#8a90a2]">Connect the owner wallet to gift, redeem, or claim dividends.</p>
+        <p className="mt-3 text-sm text-[var(--muted)]">Connect the owner wallet to gift, redeem, or claim dividends.</p>
       )}
 
-      {error && <div className="mt-3 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">{error}</div>}
+      {error ? <p className="error mt-3" role="alert">{error}</p> : null}
     </div>
   );
 }

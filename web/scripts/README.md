@@ -1,4 +1,4 @@
-# Cardstock demo (local)
+# StockDrop demo (local)
 
 ```bash
 cd web

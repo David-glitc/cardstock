@@ -1,5 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2f6bff"/>
-  <rect x="18" y="14" width="28" height="36" rx="5" fill="#06070a" stroke="#fff" stroke-width="2"/>
-  <path d="M24 24h16M24 32h16M24 40h9" stroke="#c8ff4d" stroke-width="3" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0052ff"/>
+      <stop offset="100%" stop-color="#003dcc"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background card shape -->
+  <rect width="64" height="64" rx="12" fill="url(#grad)" filter="url(#glow)"/>
+  <!-- Card inner shape -->
+  <rect x="6" y="6" width="52" height="52" rx="8" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.3"/>
+  <!-- Stock line -->
+  <path d="M16 22 L44 22 M16 32 L44 32" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  <!-- Arrow/forward indicator -->
+  <path d="M34 20 L44 32 L34 44" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" fill="none"/>
+  <!-- Sparkle accent -->
+  <circle cx="50" cy="14" r="3" fill="#00d4ff" opacity="0.9">
+    <animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/>
+  </circle>
 </svg>

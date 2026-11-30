@@ -1,4 +1,4 @@
-# Cardstock — product brief
+# StockDrop — product brief
 
 ## One line
 

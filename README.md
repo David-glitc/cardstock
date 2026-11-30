@@ -1,21 +1,21 @@
-# Cardstock
+# StockDrop
 
 **Gift a stock. Keep the upside.**
 
-Cardstock turns Coinbase-issued tokenized stocks on Base into giftable, fully backed ERC-721 cards. Mint with USDC at NAV + 1%, or deposit the stock itself. Gift with a claim link. Redeem 1:1 for the B20 plus stock dividends.
+StockDrop turns Coinbase-issued tokenized stocks on Base into giftable, fully backed ERC-721 cards. Mint with USDC at NAV + 1%, or deposit the stock itself. Gift with a claim link. Redeem 1:1 for the B20 plus stock dividends.
 
 Built for the [Base Stocks Maxxing Season](https://base.org/stocksmaxxing) — **Meme and Community Economies** track.
 
 - **App (Base Sepolia):** https://cardstock-theta.vercel.app
 - **Contract:** [`0x2641CB431D04A2Da62C9674D930d04b0580b0723`](https://sepolia.basescan.org/address/0x2641CB431D04A2Da62C9674D930d04b0580b0723)
 - **Demo video:** https://cardstock-theta.vercel.app/demo.mp4 (58s launch film)
-- **Source:** https://github.com/David-glitc/cardstock
+- **Source:** https://github.com/David-glitc/stockdrop
 - **Track:** Meme and Community Economies
 - **Launchpad:** Stonks Exchange
 
 ## Why this fits Stocks Maxxing
 
-| Track idea | Cardstock |
+| Track idea | StockDrop |
 |---|---|
 | Giftable stock collectibles | ERC-721 cards with onchain SVG art, serials, messages, claim links |
 | Fee-funded stock treasuries | 1% of every USDC mint is swapped into the same B20 and paid to cardholders |
@@ -32,7 +32,7 @@ Judging is **50% traction / 25% product / 25% build in public**. The product is 
 4. **Redeem** — burns the card and returns the B20 plus any pending dividend.
 5. **Treasury** — the operator swaps USDC fees into the same stock via a router and increases `dividendPerShare`; anyone can `claimDividend(id)` without redeeming.
 
-The card art is generated **onchain** by `tokenURI` (base64 JSON + SVG), so a card renders without a Cardstock server.
+The card art is generated **onchain** by `tokenURI` (base64 JSON + SVG), so a card renders without a StockDrop server.
 
 ## Invariants
 
@@ -48,9 +48,9 @@ The card art is generated **onchain** by `tokenURI` (base64 JSON + SVG), so a ca
 
 | Path | What |
 |---|---|
-| `src/Cardstock.sol` | ERC-721 card + B20 vault + fee treasury |
+| `src/StockDrop.sol` | ERC-721 card + B20 vault + fee treasury |
 | `src/mocks/` | B20 (8 dec), USDC, NAV feed, router for Base Sepolia |
-| `test/Cardstock.t.sol` | 13 tests |
+| `test/StockDrop.t.sol` | 13 tests |
 | `script/Deploy.s.sol` | Sepolia deploy + mock inventory |
 | `web/` | Next.js 15 app (viem, no wallet SDK), onchain card rendering |
 | `docs/` | Product, submission, build log, demo |
@@ -73,7 +73,7 @@ forge script script/Deploy.s.sol:Deploy --rpc-url "$BASE_SEPOLIA_RPC_URL" --broa
 
 ## Compliance
 
-Non-US only. Cardstock is a non-custodial wrapper: a card is a claim on B20 held by the contract, redeemable 1:1. No voting rights. Testnet assets have no monetary value. Nothing here is investment advice. Builders are responsible for their own legal and regulatory compliance.
+Non-US only. StockDrop is a non-custodial wrapper: a card is a claim on B20 held by the contract, redeemable 1:1. No voting rights. Testnet assets have no monetary value. Nothing here is investment advice. Builders are responsible for their own legal and regulatory compliance.
 
 ## License
 
