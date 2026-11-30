@@ -6,10 +6,10 @@ StockDrop turns Coinbase-issued tokenized stocks on Base into giftable, fully ba
 
 Built for the [Base Stocks Maxxing Season](https://base.org/stocksmaxxing) — **Meme and Community Economies** track.
 
-- **App (Base Sepolia):** https://cardstock-theta.vercel.app
+- **App (Base Sepolia):** https://stockdrop.vercel.app
+- **Demo video:** https://cardstock-theta.vercel.app/demo.mp4 (58s launch film with audio)
 - **Contract:** [`0x2641CB431D04A2Da62C9674D930d04b0580b0723`](https://sepolia.basescan.org/address/0x2641CB431D04A2Da62C9674D930d04b0580b0723)
-- **Demo video:** https://cardstock-theta.vercel.app/demo.mp4 (58s launch film)
-- **Source:** https://github.com/David-glitc/stockdrop
+- **Repo:** https://github.com/David-glitc/stockdrop
 - **Track:** Meme and Community Economies
 - **Launchpad:** Stonks Exchange
 
@@ -20,19 +20,19 @@ Built for the [Base Stocks Maxxing Season](https://base.org/stocksmaxxing) — *
 | Giftable stock collectibles | ERC-721 cards with onchain SVG art, serials, messages, claim links |
 | Fee-funded stock treasuries | 1% of every USDC mint is swapped into the same B20 and paid to cardholders |
 | Holder clubs with real perks | Genesis cards (first 500) + pro-rata stock dividends; no points, no lockups |
-| Local-first / consumer | One-page mint, no allowlist, no native token required |
+| Local-first / consumer | Light theme, editorial layout, 3D card hero, real UI captures |
 
-Judging is **50% traction / 25% product / 25% build in public**. The product is live on testnet, every action is a real Base transaction, and [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) is the dated receipt.
+Judging is **50% traction / 25% product / 25% build in public**. The product is live on testnet, every action is a real Base transaction, and the build log is public and dated.
 
 ## How it works
 
 1. **Mint with USDC** — the contract reads the Chainlink NAV feed (staleness-checked), quotes notional + 1% fee, pulls USDC, and mints a card backed by B20 already in the vault.
-2. **Mint with stock** — deposit the exact B20 amount; no fee.
+2. **Mint with stock** — deposit the exact B20 amount. No fee. This is the cleanest backing path.
 3. **Gift** — `gift(id, keccak256(secret))` moves the card into escrow. The recipient opens `/gift/{id}`, enters the secret, and `claimGift` transfers the card. Unclaimed gifts return to the sender after 30 days.
-4. **Redeem** — burns the card and returns the B20 plus any pending dividend.
-5. **Treasury** — the operator swaps USDC fees into the same stock via a router and increases `dividendPerShare`; anyone can `claimDividend(id)` without redeeming.
+4. **Redeem** — burns the card, pays pending dividends, returns the B20. `totalShares` and `claimedDividends` are updated in the same call.
+5. **Treasury** — the operator swaps USDC fees into the same stock via a router and increases `dividendPerShare`; `claimDividend(id)` pays the card's share without redeeming.
 
-The card art is generated **onchain** by `tokenURI` (base64 JSON + SVG), so a card renders without a StockDrop server.
+The card art is generated **onchain** by `tokenURI` (base64 JSON + SVG), so a card renders without a Cardstock server.
 
 ## Invariants
 
@@ -40,20 +40,19 @@ The card art is generated **onchain** by `tokenURI` (base64 JSON + SVG), so a ca
 - Escrowed cards cannot be transferred except by `claimGift` / `reclaimGift`.
 - USDC mints require inventory; the contract never mints B20.
 - `rescueExcess` can only withdraw the unbacked excess.
-- Stale NAV (older than 26h by default) blocks USDC mints.
 
-13 Foundry tests cover mint, gift/claim/expiry, redeem, dividends, solvency, stale prices, fee bounds, and rescue.
+13 Foundry tests cover mint, gift/claim/expiry, redeem, dividends, solvency, stale NAV, fee bounds, and rescue.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `src/StockDrop.sol` | ERC-721 card + B20 vault + fee treasury |
+| `src/StockDrop.sol` | ERC-721 card + B20 vault + USDC fee treasury |
 | `src/mocks/` | B20 (8 dec), USDC, NAV feed, router for Base Sepolia |
 | `test/StockDrop.t.sol` | 13 tests |
 | `script/Deploy.s.sol` | Sepolia deploy + mock inventory |
-| `web/` | Next.js 15 app (viem, no wallet SDK), onchain card rendering |
-| `docs/` | Product, submission, build log, demo |
+| `web/` | Next.js 15 app (Three.js 3D card, Motion, Tailwind v4) |
+| `docs/` | Product, submission, build log, demo script |
 
 ## Run it
 
